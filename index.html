@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cronograma Escrevente TJSP</title>
-<meta name="claude:search" content="Cronograma de estudos dia a dia para o concurso de Escrevente Técnico Judiciário do TJSP (Vunesp), com 4 horas por dia de segunda a sexta, para quem começa do zero em Português, Matemática e Direito. Cada dia tem blocos marcáveis por matéria, uma grade de progresso colorida por fase e a contagem regressiva até a prova, além de links para as leis oficiais e canais do YouTube por matéria. Parece um caderno de estudos com caneta azul e marca-texto.">
+<meta name="claude:search" content="Cronograma de estudos dia a dia para o concurso de Escrevente Técnico Judiciário do TJSP (Vunesp), com 4 horas por dia de segunda a sexta, para quem começa do zero em Português, Matemática e Direito. Cada dia tem blocos marcáveis por matéria, uma grade de progresso colorida por fase e a contagem regressiva até a prova, além de links para as leis oficiais e canais do YouTube por matéria, e um campo para tocar música do YouTube ou Spotify enquanto estuda. Parece um caderno de estudos com caneta azul e marca-texto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -85,6 +85,16 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .btn{font:600 14px "Atkinson Hyperlegible",sans-serif;padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
 .btn:hover{border-color:var(--blue)}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
+.music{background:var(--bg);border-bottom:1px solid var(--rule);padding-top:16px;padding-bottom:16px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mrow label{font:700 16px Archivo,sans-serif;margin-right:6px}
+.mrow input{flex:1 1 260px;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.mrow .btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+.mrow .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule)}
+#mplayer{margin-top:12px;max-width:640px}
+#mplayer iframe{width:100%;border:0;border-radius:10px;display:block}
+#mmsg{font-size:14px;color:var(--mute);margin:8px 0 0}
+#mmsg a{color:var(--blue)}
 footer{border-top:2px solid var(--red);color:var(--mute);font-size:14px}
 footer a{color:var(--blue)}
 @media(max-width:600px){.head{grid-template-columns:1fr}.count{text-align:left}.grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}.cell{font-size:11px}table{font-size:13px}th,td{padding:6px 4px}}
@@ -107,6 +117,16 @@ footer a{color:var(--blue)}
     <div class="stats" id="stats"></div>
   </div>
 </header>
+<section class="band music" id="musica"><div class="wrap">
+  <form class="mrow" id="mform">
+    <label for="murl">Música para estudar</label>
+    <input id="murl" type="url" placeholder="Cole um link do YouTube ou do Spotify" autocomplete="off">
+    <button class="btn" type="submit">Tocar</button>
+    <button class="btn ghost" type="button" id="mclose">Fechar player</button>
+  </form>
+  <p id="mmsg">Aceita vídeo ou playlist do YouTube e música, álbum ou playlist do Spotify. O último link fica salvo neste navegador.</p>
+  <div id="mplayer"></div>
+</div></section>
 <nav><div class="scroll" id="nav"></div></nav>
 <main class="band"><div class="wrap" id="plan"></div>
 <div class="wrap">
@@ -372,6 +392,32 @@ document.getElementById("reset").addEventListener("click",e=>{const b=e.currentT
  done={};save();b.dataset.c="";b.textContent="Desmarcar tudo";renderTop();renderPlan()});
 document.getElementById("totoday").addEventListener("click",()=>{let t=days.find(d=>d.date>=tkey&&d.b)||days.find(d=>d.b);document.getElementById("d"+t.date).scrollIntoView({behavior:"smooth",block:"start"})});
 renderTop();renderPlan();renderHours();
+const MKEY="tjsp-musica-v1",mp=document.getElementById("mplayer"),mm=document.getElementById("mmsg"),mu=document.getElementById("murl");
+const MDEF=mm.innerHTML;
+function embed(raw){
+ let u;try{u=new URL(raw.trim())}catch(e){return null}
+ const h=u.hostname.replace(/^www\.|^m\.|^music\./,"");
+ if(h==="youtu.be"||h==="youtube.com"){
+  const list=u.searchParams.get("list");
+  let v=h==="youtu.be"?u.pathname.slice(1):u.searchParams.get("v");
+  if(!v){const m=u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{6,})/);if(m)v=m[1]}
+  if(v&&/^[\w-]{6,}$/.test(v))return{src:"https://www.youtube-nocookie.com/embed/"+v+(list&&/^[\w-]+$/.test(list)?"?list="+list:""),h:200};
+  if(list&&/^[\w-]+$/.test(list))return{src:"https://www.youtube-nocookie.com/embed/videoseries?list="+list,h:200};
+  return null}
+ if(h==="open.spotify.com"){
+  const m=u.pathname.match(/(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/);
+  if(m)return{src:"https://open.spotify.com/embed/"+m[1]+"/"+m[2],h:m[1]==="track"?152:352};
+  return null}
+ return null}
+function play(raw,save2){
+ const e=embed(raw);
+ if(!e){mm.textContent="Link não reconhecido. Use um link do YouTube (youtube.com ou youtu.be) ou do Spotify (open.spotify.com).";mp.innerHTML="";return}
+ mp.innerHTML="";const f=document.createElement("iframe");f.src=e.src;f.height=e.h;f.title="Player de música";f.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture";f.loading="lazy";mp.appendChild(f);
+ mm.innerHTML="";mm.append("Se o player não aparecer, ");const a=document.createElement("a");a.href=raw.trim();a.target="_blank";a.rel="noopener";a.textContent="abra a música em outra aba";mm.append(a,".");
+ if(save2){try{localStorage.setItem(MKEY,raw.trim())}catch(err){}}}
+document.getElementById("mform").addEventListener("submit",ev=>{ev.preventDefault();if(mu.value.trim())play(mu.value,true)});
+document.getElementById("mclose").addEventListener("click",()=>{mp.innerHTML="";mm.innerHTML=MDEF});
+try{const last=localStorage.getItem(MKEY);if(last)mu.value=last}catch(e){}
 }
 </script>
 </body>
