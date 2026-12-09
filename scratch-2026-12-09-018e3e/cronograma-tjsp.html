@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma Escrevente TJSP</title>
+<meta name="claude:search" content="Cronograma de estudos dia a dia para o concurso de Escrevente Técnico Judiciário do TJSP (Vunesp), com 4 horas por dia de segunda a sexta, para quem começa do zero em Português, Matemática e Direito. Cada dia tem blocos marcáveis por matéria, uma grade de progresso colorida por fase e a contagem regressiva até a prova. Parece um caderno de estudos com caneta azul e marca-texto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and dense
+   IDEA a concurseiro's caderno: ruled page, blue Bic ink, red margin line, highlighter on what is done
+   PICTURE a grid of every study day up to the exam, coloured by phase, filling as days are ticked, with the big day count
+   COLOUR white paper, ink #14182b, pen blue #1d43c9, margin red #d3262f, highlighter yellow #ffe24a; one colour per subject
+   TYPE Archivo 800 display + Atkinson Hyperlegible text
+   LAYOUT title and countdown across the top, day grid full width under it, then weeks as ruled lists; phone stacks */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#10131d);--paper:light-dark(#f6f8fd,#171b28);--ink:light-dark(#14182b,#e9ecf5);--mute:light-dark(#5a6075,#a2a8bb);--rule:light-dark(#dfe5f2,#2a3042);--blue:light-dark(#1d43c9,#8fa8ff);--red:light-dark(#d3262f,#ff7b80);--hl:light-dark(#ffe24a,#6b5c00);
+--P:light-dark(#1d43c9,#8fa8ff);--M:light-dark(#c86400,#ffab5c);--D:light-dark(#b3122e,#ff7d93);--I:light-dark(#0b7d72,#5fd6c8);--R:light-dark(#7136a8,#c79cf2);--Q:light-dark(#2a2f45,#d7dbea);--V:light-dark(#6b7187,#9aa0b5);--A:light-dark(#5c6d00,#c3d65a);--X:light-dark(#3a3f55,#c3c7d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Atkinson Hyperlegible",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,3vw,28px);font-weight:800}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--paper);border-bottom:2px solid var(--red)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.count{text-align:right}
+.big{font:800 clamp(56px,9vw,104px)/.9 Archivo,sans-serif;color:var(--blue);letter-spacing:-.04em}
+.count small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.alert{margin-top:18px;background:var(--hl);color:light-dark(#14182b,#fff6c4);padding:10px 14px;border-radius:6px;font-weight:600;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:5px;margin-top:24px}
+.cell{aspect-ratio:1;border-radius:5px;border:2px solid var(--c);background:transparent;display:grid;place-items:center;font:600 12px "Atkinson Hyperlegible",sans-serif;color:var(--c);text-decoration:none;position:relative}
+.cell.done{background:var(--c);color:var(--bg)}
+.cell.part{background:color-mix(in srgb,var(--c) 28%,transparent)}
+.cell.off{border-style:dashed;opacity:.45}
+.cell.today{outline:3px solid var(--ink);outline-offset:2px}
+.cell.exam{background:var(--red);border-color:var(--red);color:#fff;font-weight:800}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;background:var(--c);display:inline-block}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:15px}
+.stats b{font:800 22px Archivo,sans-serif;margin-right:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.scroll a,.scroll button{flex:none;font:600 14px "Atkinson Hyperlegible",sans-serif;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;min-height:40px}
+.scroll a:hover,.scroll button:hover{border-color:var(--blue);color:var(--blue)}
+.scroll a:focus-visible,.scroll button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phase{margin-top:clamp(28px,4vw,44px);padding-left:14px;border-left:6px solid var(--c)}
+.phase p{margin:8px 0 0;color:var(--mute);max-width:75ch}
+.week{margin-top:26px}
+.week h3{font-size:19px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.week h3 small{font:500 14px "Atkinson Hyperlegible",sans-serif;color:var(--mute)}
+.week .goal{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin-top:12px}
+.day{border:1px solid var(--rule);border-radius:10px;background:var(--bg);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 44px;padding:0 0 6px;position:relative;overflow:hidden}
+.day::before{content:"";position:absolute;left:58px;top:0;bottom:0;width:1px;background:color-mix(in srgb,var(--red) 55%,transparent)}
+.day.isdone{border-color:var(--hl);box-shadow:inset 0 0 0 2px var(--hl)}
+.day.istoday{box-shadow:inset 0 0 0 2px var(--blue)}
+.dh{display:flex;justify-content:space-between;gap:8px;padding:10px 12px 8px 70px;background:var(--paper);border-bottom:1px solid var(--rule);position:relative}
+.dh b{font:700 15px Archivo,sans-serif}
+.dh span{font-size:13px;color:var(--mute);white-space:nowrap}
+.dn{position:absolute;left:10px;top:8px;font:800 20px Archivo,sans-serif;color:var(--red);width:40px;text-align:center}
+.blk{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 10px;padding:7px 12px 7px 8px;align-items:start;cursor:pointer}
+.blk input{width:22px;height:22px;margin:2px 0 0 12px;accent-color:var(--blue);cursor:pointer}
+.blk .t{font-size:15px;line-height:1.45}
+.blk .tag{display:inline-block;font:700 12px "Atkinson Hyperlegible",sans-serif;color:var(--c);margin-right:6px;white-space:nowrap}
+.blk .dur{font:600 12px "Atkinson Hyperlegible",sans-serif;color:var(--mute);white-space:nowrap}
+.blk.ok .t{background:linear-gradient(transparent 55%,var(--hl) 55%);color:var(--ink)}
+.offday{padding:14px 12px 14px 70px;color:var(--mute);font-style:italic}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:18px}
+.how div{border-top:3px solid var(--c);padding-top:10px}
+.how h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.how ul{margin:0;padding-left:18px}
+.how li{margin:3px 0;font-size:15px}
+table{border-collapse:collapse;width:100%;margin-top:14px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:var(--c);min-width:4px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{font:600 14px "Atkinson Hyperlegible",sans-serif;padding:9px 14px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--blue)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:2px solid var(--red);color:var(--mute);font-size:14px}
+footer a{color:var(--blue)}
+@media(max-width:600px){.head{grid-template-columns:1fr}.count{text-align:left}.grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}.cell{font-size:11px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .25s}.blk .t{transition:background .25s}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Cronograma Escrevente TJSP, do zero até 14/03/2027</h1>
+        <p class="sub">4h por dia, de segunda a sexta. Cada dia tem 3 ou 4 blocos: marque cada um ao terminar. A grade abaixo mostra todos os dias de estudo até a prova.</p>
+      </div>
+      <div class="count"><div class="big" id="cd">0</div><small id="cdl">dias até a prova</small></div>
+    </div>
+    <div class="alert" id="alert">Inscrições até 10/12/2026 no site da Vunesp. Boleto de R$ 81 vence em 11/12.</div>
+    <div class="grid" id="grid" aria-label="Dias de estudo"></div>
+    <div class="legend" id="legend"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="plan"></div>
+<div class="wrap">
+  <section id="metodo" style="margin-top:56px">
+    <h2>Como estudar começando do zero</h2>
+    <div class="how">
+      <div style="--c:var(--D)"><h3>Direito</h3><ul>
+        <li>Leia a lei seca (o texto da lei) com o artigo aberto. Prova Vunesp cobra a letra da lei.</li>
+        <li>Primeiro uma videoaula ou PDF curto sobre o tema, depois a lei, depois questões.</li>
+        <li>Grife palavras-chave: prazos, "poderá" x "deverá", exceções.</li>
+        <li>Fim de cada bloco: 10 a 15 questões do mesmo artigo.</li>
+      </ul></div>
+      <div style="--c:var(--P)"><h3>Português</h3><ul>
+        <li>A ordem importa: classes de palavras, depois sintaxe (sujeito, verbo, complemento), depois concordância, regência e crase. Sem as duas primeiras, o resto não faz sentido.</li>
+        <li>Faça questões desde a 1ª semana, mesmo errando muito.</li>
+        <li>Leia 1 texto de opinião por dia: ajuda na interpretação e na redação.</li>
+      </ul></div>
+      <div style="--c:var(--M)"><h3>Matemática e Raciocínio</h3><ul>
+        <li>Faça as contas no papel, sem calculadora (na prova não pode).</li>
+        <li>Refaça os exemplos resolvidos antes de ir às questões.</li>
+        <li>Se travar em frações ou porcentagem, volte e repita: é a base de quase tudo.</li>
+      </ul></div>
+      <div style="--c:var(--R)"><h3>Redação (eliminatória)</h3><ul>
+        <li>Mínimo de 24 de 40 pontos. 10 redações até a prova, uma por semana a partir de janeiro.</li>
+        <li>Modelo: introdução com tese, 2 parágrafos de argumento, conclusão. 25 a 30 linhas, à mão.</li>
+        <li>Peça correção (curso, professor ou colega) e reescreva o pior parágrafo.</li>
+      </ul></div>
+      <div style="--c:var(--V)"><h3>Revisão</h3><ul>
+        <li>30 min no fim de todo dia: reler o que grifou e fazer flashcards (Anki ou papel).</li>
+        <li>Caderno de erros: toda questão errada vira uma linha com o porquê. É o material da reta final.</li>
+      </ul></div>
+      <div style="--c:var(--Q)"><h3>Material (gratuito)</h3><ul>
+        <li>Leis: <a href="https://www.planalto.gov.br">planalto.gov.br</a> (CF, CP, CPP, CPC, Lei 8.429, Lei 9.099, Lei 11.419).</li>
+        <li>Lei 10.261/68: site da Alesp. Normas da Corregedoria: site do TJSP.</li>
+        <li>Provas anteriores e edital: site da Vunesp. Questões: qualquer banco de questões filtrado por Vunesp e TJSP.</li>
+      </ul></div>
+    </div>
+  </section>
+  <section id="horas" style="margin-top:56px">
+    <h2>Horas por matéria</h2>
+    <p class="sub">Calculado a partir do cronograma. Direito vale 30 das 70 questões, por isso fica com a maior parte do tempo.</p>
+    <div class="scroll" style="padding:0"><table><thead><tr><th>Matéria</th><th>Questões na prova</th><th style="text-align:right">Horas</th><th style="width:40%"></th></tr></thead><tbody id="hrs"></tbody></table></div>
+  </section>
+  <section style="margin-top:40px">
+    <div class="tools"><button class="btn" id="totoday" type="button">Ir para hoje</button><button class="btn" id="reset" type="button">Desmarcar tudo</button></div>
+    <p class="note" id="savenote">O progresso fica salvo só neste navegador.</p>
+  </section>
+</div></main>
+<footer class="band"><div class="wrap">Dados da prova (Edital 02/2026, Vunesp): 70 questões objetivas (Português 16, Direito 30, Informática 9, Raciocínio Lógico 7, Matemática 4, Atualidades 4) e redação de 0 a 40 pontos, eliminatória com mínimo de 24. Prova em 14/03/2027, à tarde, até 5h. Os artigos listados seguem editais anteriores do TJSP: compare com o conteúdo programático do edital atual e troque o que não constar.</div></footer>
+<script>
+{
+const S={P:"Português",M:"Matemática/RL",D:"Direito",I:"Informática",R:"Redação",Q:"Questões/Simulado",V:"Revisão",A:"Atualidades",X:"Organização"};
+const QN={P:"16",M:"11 (4 + 7)",D:"30",I:"9",R:"redação 0–40",Q:"todas",V:"",A:"4",X:""};
+const REV=["V","30min","Revisão do dia: reler o que grifou e fazer flashcards"];
+const ATU=["A","30min","Atualidades: ler as principais notícias da semana (Brasil, mundo, SP)"];
+const PH=[
+ {n:"Fase 0: Fundamentos",c:"--X",p:"Para quem não sabe nada: o que é lei e processo, classes de palavras e sintaxe, operações e frações, e os primeiros artigos. Devagar e com base sólida."},
+ {n:"Fase 1: Base",c:"--D",p:"Teoria de todo o conteúdo principal, lei seca e questões do mesmo assunto. Começa a redação semanal."},
+ {n:"Fase 2: Aprofundamento e questões",c:"--P",p:"Termina a teoria (Processo Penal, Normas da Corregedoria, CPC) e aumenta o volume de questões da Vunesp. Primeiro simulado."},
+ {n:"Fase 3: Reta final",c:"--R",p:"Só revisão, questões, caderno de erros e simulados completos com redação. Nada de conteúdo novo."}
+];
+const W=[
+{f:0,t:"Semana 0",g:"Organizar tudo e fazer um diagnóstico.",d:[
+ ["2026-12-10",[["X","1h","Fazer a inscrição e pagar o boleto (vence 11/12). Ler o edital e copiar o conteúdo programático"],["X","1h","Separar o material: baixar CF, CP, CPP, CPC, Lei 10.261/68 e Normas da Corregedoria; criar conta num banco de questões (filtro Vunesp)"],["D","1h30","Introdução ao Direito: o que é lei, Constituição, hierarquia das normas. Como ler uma lei: artigo, § parágrafo, inciso (I, II), alínea (a, b)"],["V","30min","Criar o caderno de erros e o baralho de flashcards"]]],
+ ["2026-12-11",[["Q","2h","Diagnóstico: fazer uma prova anterior de Escrevente TJSP sem consultar nada. A nota não importa, serve para ver o ponto de partida"],["P","1h","Português do zero: sílaba, sílaba tônica, oxítona, paroxítona e proparoxítona"],["M","1h","Matemática do zero: as 4 operações, tabuada, ordem das operações (parênteses, × e ÷ antes de + e −)"]]]
+]},
+{f:0,t:"Semana 1",g:"Entender o básico de cada matéria.",d:[
+ ["2026-12-14",[["D","2h","Noções de Direito Penal: o que é crime, dolo e culpa, tentativa e consumação, tipos de pena (CP arts. 1º, 13, 14 e 18)"],["P","1h30","Classes de palavras I: substantivo, adjetivo, artigo e numeral"],REV]],
+ ["2026-12-15",[["D","2h","Noções de Processo: o que é processo, partes (autor e réu), juiz, advogado, Ministério Público; processo civil x penal; o que faz o escrevente no cartório"],["I","1h30","Informática do zero: hardware e software, sistema operacional, arquivos e pastas, extensões (.docx, .xlsx, .pdf)"],REV]],
+ ["2026-12-16",[["D","2h","Constituição: como ela é dividida (títulos e capítulos) e arts. 1º a 4º (fundamentos, Poderes, objetivos)"],["M","1h30","Números inteiros e negativos, regra de sinais, potência e raiz quadrada"],REV]],
+ ["2026-12-17",[["D","2h","Noções de Direito Administrativo: Administração Pública, servidor, cargo e função, princípios LIMPE (CF art. 37, caput)"],["P","1h30","Classes de palavras II: pronomes (pessoais, possessivos, demonstrativos, relativos)"],REV]],
+ ["2026-12-18",[["M","1h","Múltiplos e divisores, critérios de divisibilidade, MMC e MDC"],["Q","1h","Questões fáceis da semana (Português e Matemática)"],["P","1h","Classes de palavras III: verbo (tempos e modos básicos)"],ATU,["V","30min","Revisão semanal: reler a semana e o caderno de erros"]]]
+]},
+{f:0,t:"Semana 2",g:"Primeiros artigos de lei e início da sintaxe. Sexta é Natal.",d:[
+ ["2026-12-21",[["D","2h","CP: crimes contra a Administração Pública, visão geral. Art. 327 (quem é funcionário público) e art. 312 (peculato)"],["P","1h30","Classes de palavras IV: advérbio, preposição, conjunção e interjeição"],REV]],
+ ["2026-12-22",[["D","2h","CPC arts. 1º a 12: normas fundamentais (contraditório, boa-fé, cooperação, ordem cronológica)"],["I","1h30","Windows 10/11: área de trabalho, Explorador de Arquivos, atalhos (Ctrl+C/V/X/Z, Win+E, Alt+Tab)"],REV]],
+ ["2026-12-23",[["D","2h","CF art. 5º, incisos I a XX: igualdade, legalidade, liberdade de expressão, inviolabilidade da casa"],["M","1h30","Frações: simplificar, somar, multiplicar, dividir; números decimais"],REV]],
+ ["2026-12-24",[["D","2h","Lei 10.261/68 (Estatuto dos Servidores de SP): como é dividida, conceitos e nomeação"],["P","1h30","Sintaxe I: frase, oração e período; sujeito e predicado; tipos de sujeito"],REV]],
+ ["2026-12-25",null,"Natal"]
+]},
+{f:0,t:"Semana 3",g:"Fechar a base de Português e frações. Sexta é Ano Novo.",d:[
+ ["2026-12-28",[["D","2h","CP arts. 313 a 317: peculato mediante erro, inserção de dados falsos, concussão, excesso de exação, corrupção passiva"],["P","1h30","Sintaxe II: verbo transitivo e intransitivo, objeto direto e indireto, predicativo"],REV]],
+ ["2026-12-29",[["D","2h","CPC arts. 13 a 15 e 188 a 202: forma dos atos processuais, publicidade, segredo de justiça, atos das partes"],["I","1h30","Word I: fonte, parágrafo, estilos, cabeçalho e rodapé"],REV]],
+ ["2026-12-30",[["D","2h","CF art. 5º, incisos XXI a XL: propriedade, herança, consumidor, júri, retroatividade da lei penal"],["M","1h30","Razão, proporção e regra de três simples"],REV]],
+ ["2026-12-31",[["D","2h","Lei 10.261: posse, exercício, estágio probatório e estabilidade"],["P","1h30","Sintaxe III: adjuntos, complemento nominal, aposto e vocativo"],REV]],
+ ["2027-01-01",null,"Ano Novo"]
+]},
+{f:1,t:"Semana 4",g:"Crimes funcionais, atos do juiz e porcentagem. Começa a redação.",d:[
+ ["2027-01-04",[["D","2h","CP arts. 318 a 326: prevaricação, condescendência criminosa, advocacia administrativa, abandono de função, violação de sigilo"],["P","1h30","Concordância verbal"],REV]],
+ ["2027-01-05",[["D","2h","CPC arts. 203 a 211: sentença, decisão interlocutória, despacho; atos do escrivão ou chefe de secretaria"],["I","1h30","Word II: tabelas, controlar alterações, comentários, localizar e substituir, salvar em PDF"],REV]],
+ ["2027-01-06",[["D","2h","CF art. 5º, incisos XLI a LXXVIII: garantias penais, prisão e remédios (habeas corpus, mandado de segurança, habeas data, mandado de injunção, ação popular)"],["M","1h30","Porcentagem: cálculo, aumento, desconto e porcentagem de porcentagem"],REV]],
+ ["2027-01-07",[["D","2h","Lei 10.261: vencimento, vantagens, gratificações, férias e licenças"],["P","1h30","Concordância nominal"],REV]],
+ ["2027-01-08",[["M","1h","Regra de três composta"],["Q","1h","Questões Vunesp: CP arts. 312 a 326"],["R","1h","Redação I: o que é texto dissertativo-argumentativo; estrutura com tese, 2 argumentos e conclusão. Ler 2 redações nota alta"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:1,t:"Semana 5",g:"Prazos do CPC, Excel e lógica.",d:[
+ ["2027-01-11",[["D","2h","CP arts. 328 a 337-A: usurpação de função, resistência, desobediência, desacato, tráfico de influência, corrupção ativa, descaminho, contrabando"],["P","1h30","Regência verbal e nominal"],REV]],
+ ["2027-01-12",[["D","2h","CPC arts. 212 a 235: tempo e lugar dos atos, prazos (contagem em dias úteis), verificação de prazos"],["I","1h30","Excel I: células, referências (A1 e $A$1), operadores e fórmulas simples"],REV]],
+ ["2027-01-13",[["D","2h","CF arts. 37 e 38: regras da Administração (concurso público, acumulação de cargos, teto)"],["M","1h30","Equações do 1º grau e problemas"],REV]],
+ ["2027-01-14",[["D","2h","Lei 10.261: direitos, deveres e proibições"],["P","1h30","Crase"],REV]],
+ ["2027-01-15",[["M","1h","Lógica I: proposições e conectivos (e, ou, se...então, se e somente se)"],["Q","1h","Questões Vunesp: CPC atos e prazos"],["R","1h","Redação 1: escrever à mão, 25 a 30 linhas, tema de prova anterior"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:1,t:"Semana 6",g:"Crimes contra a justiça, citação e intimação, funções do Excel.",d:[
+ ["2027-01-18",[["D","2h","CP arts. 338 a 359: denunciação caluniosa, falso testemunho, coação no curso do processo, exercício arbitrário, fraude processual, favorecimento"],["P","1h30","Pontuação: vírgula, ponto e vírgula, dois-pontos"],REV]],
+ ["2027-01-19",[["D","2h","CPC arts. 236 a 275: cartas, citação (modalidades) e intimação"],["I","1h30","Excel II: SOMA, MÉDIA, MÁXIMO, MÍNIMO, SE, CONT.SE, PROCV"],REV]],
+ ["2027-01-20",[["D","2h","CF arts. 39 a 41: servidores públicos, estabilidade e aposentadoria (noções)"],["M","1h30","Equações do 2º grau e sistemas de equações"],REV]],
+ ["2027-01-21",[["D","2h","Lei 10.261: responsabilidades e penalidades (repreensão, suspensão, multa, demissão)"],["P","1h30","Colocação pronominal (próclise, mesóclise, ênclise)"],REV]],
+ ["2027-01-22",[["M","1h","Lógica II: tabela-verdade, tautologia e contradição"],["Q","1h","Questões Vunesp: CP arts. 328 a 359"],["R","1h","Redação 2"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:1,t:"Semana 7",g:"Começa o Processo Penal e a interpretação de texto. 25/01 é feriado só na capital.",d:[
+ ["2027-01-25",[["D","2h","CPP arts. 4º a 23: inquérito policial"],["P","1h30","Interpretação de texto I: ideia central, inferência e pressuposto"],REV]],
+ ["2027-01-26",[["D","2h","CPC arts. 276 a 293: nulidades, distribuição e registro, valor da causa"],["I","1h30","Excel III: gráficos, classificar, filtrar e formatação condicional; PowerPoint básico"],REV]],
+ ["2027-01-27",[["D","2h","CF arts. 92 a 100: Poder Judiciário, órgãos e garantias dos juízes"],["M","1h30","Unidades de medida e juros simples"],REV]],
+ ["2027-01-28",[["D","2h","Lei 10.261: sindicância e processo administrativo"],["P","1h30","Interpretação de texto II: tipos de texto e gêneros"],REV]],
+ ["2027-01-29",[["M","1h","Lógica III: equivalências (contrapositiva, De Morgan) e negação de proposições"],["Q","1h","Questões Vunesp: Lei 10.261 e CF arts. 37 a 41"],["R","1h","Redação 3"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:2,t:"Semana 8",g:"Ação penal, auxiliares da justiça e Normas da Corregedoria.",d:[
+ ["2027-02-01",[["D","2h","CPP arts. 24 a 62: ação penal pública e privada, representação e queixa"],["P","1h30","Semântica: sinônimos, antônimos, sentido figurado e polissemia"],REV]],
+ ["2027-02-02",[["D","2h","CPC arts. 144 a 155: impedimento, suspeição e auxiliares da justiça (escrivão, oficial de justiça)"],["I","1h30","Internet: navegadores, buscas, e-mail (Outlook), nuvem (OneDrive e Teams)"],REV]],
+ ["2027-02-03",[["D","2h","CF arts. 101 a 126: STF, STJ, Tribunais de Justiça e CNJ"],["M","1h30","Geometria básica: perímetro e área"],REV]],
+ ["2027-02-04",[["D","2h","Normas da Corregedoria (Tomo I): como são divididas; ofícios de justiça, livros e autuação"],["P","1h30","Coesão e coerência: conectivos e referência"],REV]],
+ ["2027-02-05",[["M","1h","Diagramas lógicos: todo, algum, nenhum"],["Q","1h","Questões Vunesp: CPP inquérito e ação penal"],["R","1h","Redação 4"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:2,t:"Semana 9",g:"Carnaval em 08 e 09/02: se folgar, faça as revisões desses dias no sábado.",d:[
+ ["2027-02-08",[["D","2h","CPP arts. 351 a 372 e art. 798: citações, intimações e prazos no processo penal"],["P","1h30","Orações coordenadas e subordinadas"],REV]],
+ ["2027-02-09",[["D","2h","CPC arts. 318 a 346: petição inicial, indeferimento, improcedência liminar e audiência de conciliação"],["I","1h30","Segurança da informação: vírus, phishing, backup e senhas"],REV]],
+ ["2027-02-10",[["D","2h","Lei 8.429/92: improbidade administrativa (com as mudanças da Lei 14.230/21)"],["M","1h30","Sequências lógicas e numéricas"],REV]],
+ ["2027-02-11",[["D","2h","Normas da Corregedoria: juntadas, termos, certidões, prazos e processo eletrônico (Lei 11.419/06)"],["P","1h30","Reescrita de frases e vozes verbais"],REV]],
+ ["2027-02-12",[["M","1h","Problemas de raciocínio: associação lógica, verdades e mentiras"],["Q","1h","Questões Vunesp: CPC e Normas da Corregedoria"],["R","1h","Redação 5"],ATU,["V","30min","Revisão semanal + caderno de erros"]]]
+]},
+{f:2,t:"Semana 10",g:"Fim da teoria e primeiro simulado.",d:[
+ ["2027-02-15",[["D","2h","CPP arts. 282 a 350: prisão em flagrante, preventiva, temporária, medidas cautelares e liberdade provisória"],["P","1h30","Ortografia, hífen e acentuação (Novo Acordo)"],REV]],
+ ["2027-02-16",[["D","2h","CPC: providências preliminares (arts. 347 a 353) e sentença e coisa julgada (arts. 485 a 508, noções)"],["I","1h30","Bloco grande de questões Vunesp de Informática"],REV]],
+ ["2027-02-17",[["D","2h","CF: revisão do art. 5º com questões"],["M","1h30","Bloco de questões Vunesp de Matemática"],REV]],
+ ["2027-02-18",[["D","2h","CPP arts. 513 a 518 (crimes de funcionário público) e Lei 9.099/95, parte criminal"],["P","1h30","Bloco de questões Vunesp de Português"],REV]],
+ ["2027-02-19",[["Q","3h","Simulado 1: 70 questões em 3h, no horário da tarde"],["R","1h","Redação 6 no tempo da prova"]]]
+]},
+{f:3,t:"Semana 11",g:"Revisão de toda a lei seca e simulado 2.",d:[
+ ["2027-02-22",[["D","2h","Revisão: CP arts. 312 a 359 e CPP (lei seca + grifos)"],["P","1h30","Corrigir o simulado 1 e passar os erros de Português para o caderno"],REV]],
+ ["2027-02-23",[["D","2h","Revisão: CPC (atos, prazos, comunicação, auxiliares, procedimento)"],["I","1h30","Revisão de Informática e erros do simulado"],REV]],
+ ["2027-02-24",[["D","2h","Revisão: CF art. 5º, arts. 37 a 41 e 92 a 126"],["M","1h30","Caderno de erros de Matemática e Raciocínio"],REV]],
+ ["2027-02-25",[["D","2h","Revisão: Lei 10.261, Normas da Corregedoria e improbidade"],["P","1h30","Interpretação: 2 textos de provas anteriores"],REV]],
+ ["2027-02-26",[["Q","3h","Simulado 2"],["R","1h","Redação 7"]]]
+]},
+{f:3,t:"Semana 12",g:"Questões em volume e simulado 3.",d:[
+ ["2027-03-01",[["D","2h","40 questões: Penal e Processo Penal"],["P","1h30","30 questões de Português"],REV]],
+ ["2027-03-02",[["D","2h","40 questões: Processo Civil"],["I","1h30","30 questões de Informática"],REV]],
+ ["2027-03-03",[["D","2h","40 questões: Constitucional e Administrativo"],["M","1h30","30 questões de Matemática e Raciocínio"],REV]],
+ ["2027-03-04",[["D","2h","40 questões: Normas da Corregedoria e Lei 10.261"],["R","1h30","Redação 8 + reescrever o pior parágrafo das anteriores"],REV]],
+ ["2027-03-05",[["Q","3h","Simulado 3"],["R","1h","Redação 9"]]]
+]},
+{f:3,t:"Semana 13",g:"Semana da prova: revisar sem se cansar.",d:[
+ ["2027-03-08",[["Q","3h","Prova anterior completa de Escrevente TJSP, cronometrada"],["V","1h","Corrigir e anotar os erros"]]],
+ ["2027-03-09",[["V","2h","Caderno de erros inteiro"],["R","1h","Redação 10"],["A","1h","Resumo de atualidades dos últimos 6 meses"]]],
+ ["2027-03-10",[["D","2h","Lei seca: artigos mais cobrados (crimes funcionais, prazos do CPC, art. 5º)"],["V","2h","Flashcards de todas as matérias"]]],
+ ["2027-03-11",[["Q","2h","Questões mistas leves (sem cronômetro)"],["P","1h","Revisão rápida: crase, concordância e pontuação"],["V","1h","Revisão do modelo de redação"]]],
+ ["2027-03-12",[["V","2h","Revisão leve só dos resumos e flashcards. À noite, nada"],["X","1h","Conferir local de prova, documento com foto, caneta preta de tubo transparente e horário"]]]
+]}
+];
+const EXAM=new Date(2027,2,14);
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const ds=d=>`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`;
+const WD=["dom","seg","ter","qua","qui","sex","sáb"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const tkey=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+const KEY="tjsp-cronograma-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={};document.getElementById("savenote").textContent="Este navegador não permite salvar o progresso."}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const mins=t=>{const m=t.match(/(\d+)h(\d+)?/);if(m)return +m[1]*60+(+m[2]||0);return parseInt(t)||0};
+const days=[];
+W.forEach((w,wi)=>w.d.forEach(x=>days.push({w:wi,f:w.f,date:x[0],b:x[1],off:x[2]})));
+const fullDay=d=>d.b&&d.b.every((_,i)=>done[d.date+"-"+i]);
+const partDay=d=>d.b&&d.b.some((_,i)=>done[d.date+"-"+i]);
+function renderTop(){
+ const n=Math.round((EXAM-today)/864e5);
+ document.getElementById("cd").textContent=n>0?n:"0";
+ document.getElementById("cdl").textContent=n>0?"dias até a prova (14/03/2027)":"a prova já aconteceu";
+ if(today>pd("2026-12-11"))document.getElementById("alert").style.display="none";
+ const g=document.getElementById("grid");
+ g.innerHTML=days.map(d=>{const dt=pd(d.date);const c=PH[d.f].c;let cl="cell";if(d.off)cl+=" off";else if(fullDay(d))cl+=" done";else if(partDay(d))cl+=" part";if(d.date===tkey)cl+=" today";
+  return `<a class="${cl}" style="--c:var(${c})" href="#d${d.date}" title="${WD[dt.getDay()]} ${ds(dt)}${d.off?" · "+esc(d.off):""}">${dt.getDate()}</a>`}).join("")+`<span class="cell exam" title="Prova: dom 14/03/2027">14/3</span>`;
+ document.getElementById("legend").innerHTML=PH.map(p=>`<span><i style="--c:var(${p.c})"></i>${esc(p.n)}</span>`).join("")+`<span><i style="--c:var(--red)"></i>Prova</span>`;
+ const study=days.filter(d=>d.b);const fd=study.filter(fullDay).length;
+ let tot=0,dn=0;study.forEach(d=>d.b.forEach((b,i)=>{const m=mins(b[1]);tot+=m;if(done[d.date+"-"+i])dn+=m}));
+ document.getElementById("stats").innerHTML=`<span><b>${fd}</b>de ${study.length} dias completos</span><span><b>${Math.round(dn/60)}h</b>de ${Math.round(tot/60)}h estudadas</span><span><b>${tot?Math.round(dn/tot*100):0}%</b>do cronograma</span>`;
+}
+function renderPlan(){
+ let html="",lastF=-1;
+ W.forEach((w,wi)=>{
+  if(w.f!==lastF){const p=PH[w.f];html+=`<div class="phase" id="fase${w.f}" style="--c:var(${p.c})"><h2>${esc(p.n)}</h2><p>${esc(p.p)}</p></div>`;lastF=w.f}
+  const a=pd(w.d[0][0]),b=pd(w.d[w.d.length-1][0]);
+  html+=`<section class="week" id="s${wi}"><h3>${esc(w.t)} <small>${ds(a)} a ${ds(b)}</small></h3><p class="goal">${esc(w.g)}</p><div class="days">`;
+  w.d.forEach(x=>{const d=days.find(y=>y.date===x[0]);const dt=pd(x[0]);
+   const cls="day"+(d.b&&fullDay(d)?" isdone":"")+(x[0]===tkey?" istoday":"");
+   html+=`<article class="${cls}" id="d${x[0]}"><div class="dh"><span class="dn">${dt.getDate()}</span><b>${WD[dt.getDay()]}, ${ds(dt)}</b><span>${d.b?(d.b.reduce((s,b)=>s+mins(b[1]),0)/60).toLocaleString("pt-BR")+"h":"folga"}</span></div>`;
+   if(!d.b)html+=`<div class="offday">Feriado: ${esc(d.off)}. Descanse.</div>`;
+   else d.b.forEach((bk,i)=>{const id=x[0]+"-"+i;const ok=!!done[id];
+    html+=`<label class="blk${ok?" ok":""}" style="--c:var(--${bk[0]})"><input type="checkbox" id="c${id}" data-k="${id}"${ok?" checked":""}><span class="t"><span class="tag">${esc(S[bk[0]])}</span><span class="dur">${esc(bk[1])}</span><br>${esc(bk[2])}</span></label>`});
+   html+=`</article>`});
+  html+=`</div></section>`});
+ document.getElementById("plan").innerHTML=html;
+}
+function renderHours(){
+ const h={};days.forEach(d=>d.b&&d.b.forEach(b=>{h[b[0]]=(h[b[0]]||0)+mins(b[1])}));
+ const rows=Object.keys(h).sort((a,b)=>h[b]-h[a]);const mx=Math.max(...rows.map(k=>h[k]));
+ document.getElementById("hrs").innerHTML=rows.map(k=>`<tr style="--c:var(--${k})"><td><b style="color:var(--c)">${esc(S[k])}</b></td><td>${esc(QN[k])}</td><td class="n">${(h[k]/60).toLocaleString("pt-BR",{maximumFractionDigits:1})}h</td><td><div class="bar" style="width:${h[k]/mx*100}%"></div></td></tr>`).join("");
+}
+document.getElementById("nav").innerHTML=PH.map((p,i)=>`<a href="#fase${i}">Fase ${i}</a>`).join("")+W.map((w,i)=>`<a href="#s${i}">${esc(w.t.replace("Semana ","S"))}</a>`).join("")+`<a href="#metodo">Como estudar</a><a href="#horas">Horas</a>`;
+document.getElementById("plan").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];save();
+ e.target.closest(".blk").classList.toggle("ok",e.target.checked);
+ const art=e.target.closest(".day");const d=days.find(y=>"d"+y.date===art.id);art.classList.toggle("isdone",fullDay(d));renderTop()});
+document.getElementById("reset").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Clique de novo para confirmar";setTimeout(()=>{b.dataset.c="";b.textContent="Desmarcar tudo"},4000);return}
+ done={};save();b.dataset.c="";b.textContent="Desmarcar tudo";renderTop();renderPlan()});
+document.getElementById("totoday").addEventListener("click",()=>{let t=days.find(d=>d.date>=tkey&&d.b)||days.find(d=>d.b);document.getElementById("d"+t.date).scrollIntoView({behavior:"smooth",block:"start"})});
+renderTop();renderPlan();renderHours();
+}
+</script>
+</body>
+</html>
